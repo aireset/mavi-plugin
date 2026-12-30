@@ -11,7 +11,7 @@
       "name": "mavi",
       "description": "Organize o catálogo, crie a identidade da vitrine e valide o tema da sua loja Mavi.",
       "source": "./plugins/mavi",
-      "version": "1.0.0"
+      "version": "1.0.1"
     }
   ]
 }

@@ -43,6 +43,10 @@ node scripts/mavi.mjs tema-local ../../../../../minha-loja-v01/tema
 
 A simulação preserva o preço cadastrado do caderno, aponta o bloco como candidato a cadastro inativo e sinaliza as medidas ausentes do envelope. O segundo comando cria uma pasta nova ao lado do repositório. A verificação local não envia o tema.
 
+## Veja o tema Origem
+
+Compare a mesma página inicial no [celular](exemplos/origem-celular.png) e no [computador](exemplos/origem-computador.png). As capturas usam uma papelaria fictícia, com produtos ilustrativos e controles de compra simulados. Na sua loja, a Mavi fornece os preços, o cabeçalho, o carrinho e o checkout.
+
 ## Use com uma loja
 
 1. Acesse o [painel da Mavi](https://mavi.grupomali.com.br/manager/entrar) e confira a empresa e o domínio. Para usar a API, siga o [guia de conexão](plugins/mavi/skills/mavi/references/conexao.md). Sem conexão, você pode preparar arquivos e revisar os itens no painel.

@@ -1,6 +1,6 @@
 {
   "name": "mavi-plugin",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Organize o catálogo, crie a identidade da vitrine e valide o tema da sua loja Mavi.",
   "type": "module",

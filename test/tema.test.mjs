@@ -45,6 +45,7 @@ beforeEach(() => {
       return ret(body)
     }
     if (path === '/backups') {
+      if (!/^[\p{L}\p{N}-]{1,60}$/u.test(body.nome)) return ret({ erro: 'Nome inválido.' }, 400)
       backups++
       return ret({ versaoId: 100 + backups })
     }
@@ -161,8 +162,27 @@ test('baixa o pacote certo, mostra remoções e preserva o rascunho anterior com
   assert.equal(backups, 0)
   const salvo = await rascunho(loja, projeto, p.confirmacao)
   assert.equal(backups, 1)
+  assert.deepEqual(rede.find((r) => r.path === '/backups').body, { nome: 'antes-da-edicao-81' })
   assert.equal(salvo.rascunho, 82)
   assert.equal(salvo.publicada, 76)
   assert.equal(salvo.backup, 101)
   await assert.rejects(rascunho(loja, projeto, p.confirmacao), /diverge/)
+})
+
+test('preserva o rascunho se o servidor recusar o backup', async () => {
+  const { pasta: base } = iniciar(join(dir, 'base'))
+  arquivos = lerTema(base)
+  gravado = 17
+  await extrair(loja, projeto)
+  rmSync(arquivo('paginas/pagina-links.json'))
+  const p = await rascunho(loja, projeto)
+  const api = globalThis.fetch
+  globalThis.fetch = (url, init) =>
+    url.pathname.endsWith('/backups') ? new Response('{}', { status: 400 }) : api(url, init)
+  await assert.rejects(rascunho(loja, projeto, p.confirmacao), /400/)
+  assert.equal(gravado, 17)
+  assert.equal(
+    rede.some((r) => r.path === '' && r.method === 'POST'),
+    false,
+  )
 })

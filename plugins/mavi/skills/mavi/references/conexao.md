@@ -6,6 +6,8 @@ O responsável entra no [painel da Mavi](https://mavi.grupomali.com.br/manager/e
 
 Se o ambiente já tiver uma conexão autorizada à Mavi, consulte as ferramentas disponíveis e use somente as operações da loja confirmada. Sem confirmação da identidade, prepare alterações localmente. Em um chat sem execução de arquivos locais nem conexão autenticada, entregue a ficha e as instruções de painel. Não alegue execução.
 
+Se o assistente oferecer `identificar_loja`, comece por essa ferramenta. Confira a empresa, o identificador e o domínio no painel. Uma autorização de consulta e proposta permite preparar mudanças para revisão. Ela não dá permissão para substituir arquivos ou publicar um tema. Para desconectar uma autorização pelo navegador, use **Integrações → MCP**. Se ainda não houver essa opção, verifique o tipo de conexão com o responsável.
+
 ## Terminal do responsável
 
 Em Codex ou Claude Code, localize esta pasta pelo caminho do SKILL.md instalado. Use o executável Node.js 22.18 ou superior e o caminho absoluto de `scripts/mavi.mjs`. Os exemplos partem dessa pasta e usam dados fictícios. A CLI não procura credenciais em arquivos do usuário.

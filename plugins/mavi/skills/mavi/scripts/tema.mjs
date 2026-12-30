@@ -218,7 +218,7 @@ export async function rascunho(loja, destino, aprovacao) {
   )
   let backup = null
   if (atual.rascunho) {
-    const b = await requisicao(API + '/backups', { nome: 'Antes da edição ' + atual.rascunho })
+    const b = await requisicao(API + '/backups', { nome: 'antes-da-edicao-' + atual.rascunho })
     exigir(idValido(b.versaoId), 'Backup não confirmado. Interrompido.')
     backup = b.versaoId
   }
