@@ -1,0 +1,5 @@
+[
+  {"sku":"EX-01","nome":"Caderno","precoCentavos":4990,"categorias":["Papelaria"],"tipo":"fisico","pesoGramas":340,"comprimentoCm":22,"larguraCm":16,"alturaCm":3},
+  {"sku":"EX-02","nome":"Bloco sem pauta","precoCentavos":2490,"categorias":["Papelaria"],"tipo":"fisico","pesoGramas":210,"comprimentoCm":22,"larguraCm":16,"alturaCm":3},
+  {"sku":"EX-03","nome":"Envelope","precoCentavos":500,"categorias":["Papelaria"],"tipo":"fisico"}
+]

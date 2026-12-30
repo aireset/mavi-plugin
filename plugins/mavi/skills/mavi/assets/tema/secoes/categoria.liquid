@@ -1,0 +1,11 @@
+<section class="origem">
+  <p class="og-legenda">{{ loja.nome }}</p>
+  <h1 class="og-titulo">{{ categoria.nome }}</h1>
+  {% if categoria.descricao %}<div class="og-conteudo">{{ categoria.descricao | html_seguro }}</div>{% endif %}
+  {% include 'grade' %}
+  {% assign exibidos = categoria.pagina | times: 12 %}
+  <nav class="og-temas" aria-label="Páginas">
+    {% if categoria.pagina > 1 %}<a href="?pagina={{ categoria.pagina | minus: 1 }}">Anterior</a>{% endif %}
+    {% if categoria.total > exibidos %}<a href="?pagina={{ categoria.pagina | plus: 1 }}">Próxima página</a>{% endif %}
+  </nav>
+</section>

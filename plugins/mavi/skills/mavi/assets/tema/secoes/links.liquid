@@ -1,0 +1,10 @@
+<section class="origem og-interna">
+  <h1 class="og-titulo">{{ loja.nome }}</h1>
+  <nav class="og-links" aria-label="Atalhos">
+    <a href="/">Visitar a loja <span aria-hidden="true">→</span></a>
+    {% for item in menus.barra %}{% unless item.href == '/' %}
+      <a href="{{ item.href }}">{{ item.rotulo }} <span aria-hidden="true">→</span></a>
+    {% endunless %}{% endfor %}
+    {% if loja.empresa.whatsappUrl %}<a href="{{ loja.empresa.whatsappUrl }}">Atendimento <span aria-hidden="true">→</span></a>{% endif %}
+  </nav>
+</section>

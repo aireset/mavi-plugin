@@ -1,0 +1,17 @@
+{
+  "name": "mavi-lojas",
+  "owner": {
+    "name": "Grupo Mali"
+  },
+  "metadata": {
+    "description": "Habilidade, catálogo e tema para lojistas da Mavi."
+  },
+  "plugins": [
+    {
+      "name": "mavi",
+      "description": "Organize o catálogo, crie a identidade da vitrine e valide o tema da sua loja Mavi.",
+      "source": "./plugins/mavi",
+      "version": "1.0.0"
+    }
+  ]
+}

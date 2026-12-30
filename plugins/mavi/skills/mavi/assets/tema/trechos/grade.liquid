@@ -1,0 +1,27 @@
+<div class="og-grade">
+  {% for item in produtos %}
+    <article class="og-item">
+      <a class="og-detalhe" href="/produto/{{ item.slug }}">
+        {% assign imagem = item.imagens | first %}
+        {% if imagem %}
+          <img loading="lazy" src="{{ imagem.url | imagem_url: 720 }}" alt="{{ imagem.alt | default: item.nome }}">
+        {% endif %}
+        <h3>{{ item.nome }}</h3>
+      </a>
+      <div class="og-preco">
+        {% unless item.precoPromocionalCentavos %}<strong>{{ item.precoCentavos | dinheiro }}</strong>{% endunless %}
+        {% if item.pixTexto %}<span>{{ item.pixTexto }}</span>{% endif %}
+        {% if item.parcelasTexto %}<span>{{ item.parcelasTexto }}</span>{% endif %}
+        {% if item.precoPromocionalCentavos %}<a href="/produto/{{ item.slug }}">Ver preço atual</a>{% endif %}
+      </div>
+      <div class="og-acoes">
+        {% if item.emEstoque %}
+          <button type="button" data-carrinho="adicionar" data-produto="{{ item.slug }}" aria-label="Adicionar {{ item.nome }} ao carrinho">Adicionar</button>
+          <button type="button" data-carrinho="comprar-agora" data-produto="{{ item.slug }}" aria-label="Comprar {{ item.nome }} agora">Comprar agora</button>
+        {% else %}<a href="/produto/{{ item.slug }}">Ver disponibilidade</a>{% endif %}
+      </div>
+    </article>
+  {% else %}
+    <p>Não há produtos nesta seleção.</p>
+  {% endfor %}
+</div>

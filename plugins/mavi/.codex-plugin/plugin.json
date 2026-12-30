@@ -1,0 +1,32 @@
+{
+  "name": "mavi",
+  "version": "1.0.0",
+  "description": "Organize o catálogo, crie a identidade da vitrine e valide o tema da sua loja Mavi.",
+  "author": {
+    "name": "Grupo Mali"
+  },
+  "repository": "https://github.com/aireset/mavi-plugin",
+  "keywords": [
+    "mavi",
+    "ecommerce",
+    "catalogo",
+    "liquid"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Mavi",
+    "shortDescription": "Prepare catálogo e tema da sua loja",
+    "longDescription": "Organize o catálogo, crie a identidade da vitrine e valide o tema da sua loja Mavi.",
+    "developerName": "Grupo Mali",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Revise o catálogo da minha loja Mavi por SKU.",
+      "Prepare uma vitrine Mavi com as cores da minha marca.",
+      "Confira a loja antes de publicar."
+    ]
+  }
+}

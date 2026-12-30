@@ -1,0 +1,20 @@
+{
+  "name": "mavi-lojas",
+  "interface": {
+    "displayName": "Mavi"
+  },
+  "plugins": [
+    {
+      "name": "mavi",
+      "source": {
+        "source": "local",
+        "path": "./plugins/mavi"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

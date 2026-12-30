@@ -1,0 +1,53 @@
+<article class="origem">
+  <div class="og-produto">
+    <div>
+      {% if produto.imagens.size > 0 %}
+        <div class="og-galeria" tabindex="0" role="region" aria-label="Fotos de {{ produto.nome }}">
+          {% for foto in produto.imagens %}
+            {% unless forloop.index == 5 or forloop.index == 6 %}
+              <a id="og-foto-{{ forloop.index }}" href="{{ foto.url }}" aria-label="Ampliar foto {{ forloop.index }}">
+                <img src="{{ foto.url | imagem_url: 1080 }}" alt="{{ foto.alt | default: produto.nome }}">
+              </a>
+            {% endunless %}
+          {% endfor %}
+        </div>
+        {% if produto.imagens.size > 1 %}
+          <nav class="og-miniaturas" aria-label="Escolher foto">
+            {% for foto in produto.imagens %}
+              {% unless forloop.index == 5 or forloop.index == 6 %}
+                <a href="#og-foto-{{ forloop.index }}" aria-label="Ver foto {{ forloop.index }}"><img loading="lazy" src="{{ foto.url | imagem_url: 160 }}" alt=""></a>
+              {% endunless %}
+            {% endfor %}
+          </nav>
+        {% endif %}
+      {% endif %}
+    </div>
+    <div class="og-compra">
+      {% if produto.categoria %}<a href="/categoria/{{ produto.categoria.slug }}">{{ produto.categoria.nome }}</a>{% endif %}
+      <h1 class="og-titulo">{{ produto.nome }}</h1>
+      {% if produto.variacoes.size == 0 %}
+        <div class="og-preco">
+          <strong>{{ produto.precoCentavos | dinheiro }}</strong>
+          {% if produto.pixTexto %}<span>{{ produto.pixTexto }}</span>{% endif %}
+          {% if produto.parcelasTexto %}<span>{{ produto.parcelasTexto }}</span>{% endif %}
+        </div>
+      {% endif %}
+      {% componente 'comprar' %}
+      {% componente 'frete' %}
+    </div>
+  </div>
+  <div class="og-sobre">
+    <div class="og-conteudo">{{ produto.descricao | html_seguro }}</div>
+    {% if produto.imagens.size > 4 %}
+      <div class="og-ambiente">
+        {% for foto in produto.imagens offset: 4 limit: 2 %}<a href="{{ foto.url }}"><img loading="lazy" src="{{ foto.url | imagem_url: 800 }}" alt="{{ foto.alt | default: produto.nome }}"></a>{% endfor %}
+      </div>
+    {% endif %}
+  </div>
+  {% if produto.avaliacoes.size > 0 %}
+    <h2 class="og-titulo">Avaliações</h2>
+    {% for avaliacao in produto.avaliacoes %}
+      <blockquote><strong>{{ avaliacao.nome }} · {{ avaliacao.nota }}/5</strong><p>{{ avaliacao.comentario }}</p></blockquote>
+    {% endfor %}
+  {% endif %}
+</article>

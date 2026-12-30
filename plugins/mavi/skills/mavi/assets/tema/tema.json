@@ -1,0 +1,19 @@
+{
+  "formato": 1,
+  "nome": "Origem",
+  "versao": "1.0.0",
+  "opcoes": [
+    {
+      "id": "chamada",
+      "tipo": "texto",
+      "rotulo": "Chamada da capa",
+      "padrao": "Em destaque"
+    },
+    {
+      "id": "colecao",
+      "tipo": "texto",
+      "rotulo": "Título da seleção",
+      "padrao": "Conheça a coleção"
+    }
+  ]
+}

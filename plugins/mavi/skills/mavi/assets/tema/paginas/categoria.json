@@ -1,0 +1,15 @@
+{
+  "layout": "base",
+  "moldura": "plataforma",
+  "seo": {
+    "titulo": "",
+    "descricao": ""
+  },
+  "secoes": [
+    {
+      "id": "categoria",
+      "tipo": "categoria",
+      "valores": {}
+    }
+  ]
+}

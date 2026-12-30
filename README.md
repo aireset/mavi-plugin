@@ -1,0 +1,59 @@
+# Mavi para lojistas
+
+Monte uma vitrine, compare seu catálogo com o que já está cadastrado e confira o que muda antes de publicar. O plugin combina uma habilidade para o assistente, um tema inicial em Liquid e ferramentas de terminal. Funciona com Codex e Claude Code.
+
+## Instalação
+
+Use um dos blocos abaixo em um terminal com Git e seu assistente instalado. Feche e abra uma nova conversa após a instalação.
+
+### Codex
+
+```sh
+codex plugin marketplace add aireset/mavi-plugin
+codex plugin add mavi@mavi-lojas
+```
+
+Na nova conversa, use `$mavi` ou peça ajuda para montar uma loja Mavi.
+
+### Claude Code
+
+```sh
+claude plugin marketplace add aireset/mavi-plugin
+claude plugin install mavi@mavi-lojas
+```
+
+Na nova conversa, use `/mavi:mavi`. Em outro ambiente compatível com Agent Skills, a pasta independente é [skills/mavi](plugins/mavi/skills/mavi). O ambiente precisa permitir a execução de arquivos locais para usar os comandos. A instalação via GitHub não instala um aplicativo no ChatGPT ou no Claude pela web.
+
+## Experimente sem conectar sua loja
+
+> Use os dados de exemplo da Mavi. Mostre quais produtos seriam novos, quais já existem e o que falta conferir. Não envie nada.
+
+> Prepare uma vitrine para minha marca. Antes de escrever o tema, confira as cores, as páginas, as fotos que posso usar e o que já existe na loja. Mantenha o carrinho e o checkout da Mavi.
+
+> Confira o que falta para publicar. Separe cadastro, visual, pagamento, frete, domínio e a autorização para abrir vendas.
+
+Se quiser executar o exemplo manualmente, use Node.js 22.18 ou posterior. Não há dependências para instalar. Comece na raiz de uma cópia do repositório.
+
+```sh
+cd plugins/mavi/skills/mavi
+node scripts/mavi.mjs simular assets/exemplo/itens.json assets/exemplo/destino.json
+node scripts/mavi.mjs iniciar ../../../../../minha-loja-v01
+node scripts/mavi.mjs tema-local ../../../../../minha-loja-v01/tema
+```
+
+A simulação preserva o preço cadastrado do caderno, aponta o bloco como candidato a cadastro inativo e sinaliza as medidas ausentes do envelope. O segundo comando cria uma pasta nova ao lado do repositório. A verificação local não envia o tema.
+
+## Use com uma loja
+
+1. Acesse o [painel da Mavi](https://mavi.grupomali.com.br/manager/entrar) e confira a empresa e o domínio. Para usar a API, siga o [guia de conexão](plugins/mavi/skills/mavi/references/conexao.md). Sem conexão, você pode preparar arquivos e revisar os itens no painel.
+2. Compare [produtos, variações e imagens](plugins/mavi/skills/mavi/references/catalogo.md). Faça primeiro um piloto. Uma proposta pode ser aplicada imediatamente, conforme a configuração da chave.
+3. Siga o [guia de tema](plugins/mavi/skills/mavi/references/tema.md). Em uma loja existente, baixe a versão antes de editar. Use o tema inicial apenas em um projeto novo. Faça a validação remota, abra o rascunho e confira no celular e no computador.
+4. Revise o [roteiro de abertura](plugins/mavi/skills/mavi/references/implantacao.md). Salvar, publicar o visual e permitir compras são decisões independentes. Uma prévia pode aceitar pedidos reais.
+
+## Dados e permissões
+
+O plugin não instala um processo em segundo plano. A simulação e a criação local do tema funcionam sem rede. Os comandos remotos usam a API e o MCP da Mavi em `https://mavi.grupomali.com.br`. A versão atual utiliza uma chave de loja, sem login OAuth integrado. Não envie a chave na conversa. A [orientação de segurança](SECURITY.md) explica as permissões, os dados enviados e os cuidados ao compartilhar arquivos.
+
+## Verificação
+
+Execute `npm test` na raiz do repositório. Os testes usam dados fictícios e simulam as respostas do serviço. Não exigem credenciais nem criam produtos reais. O uso do código e do tema está descrito na [permissão de uso](LICENSE).

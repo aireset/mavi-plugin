@@ -1,0 +1,31 @@
+{% assign destaque = produtos | first %}
+<div class="origem">
+  {% if destaque %}
+    {% assign foto = destaque.imagens | first %}
+    <section class="og-capa">
+      <div class="og-texto">
+        <p class="og-legenda">{{ tema.opcoes.chamada }}</p>
+        <h1>{{ destaque.nome }}</h1>
+        <a class="og-conhecer" href="/produto/{{ destaque.slug }}">Conhecer produto <span aria-hidden="true">→</span></a>
+      </div>
+      {% if foto %}
+        <a class="og-foto" href="/produto/{{ destaque.slug }}" tabindex="-1" aria-hidden="true">
+          <img src="{{ foto.url | imagem_url: 1200 }}" alt="" fetchpriority="high">
+        </a>
+      {% endif %}
+    </section>
+  {% else %}
+    <h1>{{ loja.nome }}</h1>
+  {% endif %}
+  {% if categorias.size > 0 %}
+    <nav class="og-temas" aria-label="Categorias">
+      {% for item in categorias %}<a href="/categoria/{{ item.slug }}">{{ item.nome }}</a>{% endfor %}
+    </nav>
+  {% endif %}
+  {% if produtos.size > 0 %}
+    <h2 class="og-titulo">{{ tema.opcoes.colecao }}</h2>
+    {% include 'grade' %}
+  {% else %}
+    <p>O catálogo está em preparação.</p>
+  {% endif %}
+</div>
