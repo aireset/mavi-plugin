@@ -1,8 +1,8 @@
 {
   "name": "mavi-plugin",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "private": true,
-  "description": "Organize o catálogo, crie a identidade da vitrine e valide o tema da sua loja Mavi.",
+  "description": "Confira a conexão, organize o catálogo e crie uma vitrine Mavi com fotos, vídeos e animações para a sua marca.",
   "type": "module",
   "engines": {
     "node": ">=22.18.0"

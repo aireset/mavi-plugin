@@ -1,15 +1,22 @@
 ---
 name: mavi
-description: Prepare a vitrine de uma loja Mavi, concilie catálogos por SKU, revise fotos, gere e valide um tema Liquid e acompanhe a publicação autorizada. Use para implantação, migração e gestão de uma loja Mavi identificada.
+description: Use ao abrir a Mavi ou pedir a criação, migração, animação ou gestão de uma loja Mavi. Confira a conexão, pergunte pela marca e pelos materiais, cadastre o catálogo autorizado, prepare fotos e vídeos e valide o tema e a publicação.
 ---
 
 # Mavi para lojistas
 
-Trabalhe no idioma da pessoa. Comece pelo objetivo pedido e pela primeira etapa incompleta. Ajude mesmo sem conexão, preparando arquivos locais. Ao retomar uma loja, confira o que já existe antes de criar produtos ou trocar o tema.
+## Primeira resposta de cada conversa
+
+Siga esta abertura sempre que a pessoa chamar o plugin ou começar uma nova conversa por ele, inclusive ao retomar uma loja. Trabalhe no idioma dela. Faça uma vez por conversa e repita a conferência se a loja ou a conta mudar. Para um pedido local, só do prompt ou apenas explicativo, responda sem acessar a conta. Em caso de várias conexões possíveis, pergunte qual usar antes de consultar qualquer uma.
+
+1. **Confira a conexão em modo de leitura.** Respeite um pedido de trabalho local. Se houver um conector Mavi já vinculado, use somente `identificar_loja`. Se o usuário indicar o painel, confira a empresa ativa no painel autorizado. Sem conector selecionado, se houver terminal local autorizado, rode `node scripts/mavi.mjs comecar` na pasta desta habilidade. Não imprima o ambiente. Sem chave, essa consulta funciona sem rede. Se houver conflito entre conexões, falha ou empresa errada, pare o acesso remoto e peça a confirmação do destino. Não alterne contas automaticamente.
+2. **Sempre faça uma pergunta na abertura.** Informe se identificou a loja ou se o acesso ainda precisa ser conferido. Confirme a empresa e o objetivo. Para uma implantação, pergunte em uma rodada curta pelo logo, Instagram oficial, site atual ou domínio, fontes de informações, catálogo, fotos, vídeos, referências de movimento e produto piloto. Reaproveite o que já foi enviado. Consulte [Abertura guiada](references/abertura.md) para respostas prontas e casos de retomada. Aceite “não tenho” e “decidir depois”. Se for uma consulta pontual, responda e peça só a confirmação relevante.
+3. Antes de ler o catálogo, valide o destino com a pessoa. Sem conexão, ofereça organizar arquivos e o piloto localmente. Uma sessão aberta no navegador não garante acesso da API. Nunca peça chaves, senhas ou códigos no chat. Não transforme esta abertura em cobrança nem em cadastro automático.
 
 ## Escolha o caminho
 
 - Para começar ou retomar uma implantação, leia [Roteiro da loja](references/implantacao.md). Reúna de uma vez só o que faltar para a etapa atual.
+- Para uma loja animada, aplique o [prompt de implantação](references/loja-animada.md) e o [guia de movimento e vídeo](references/movimento.md). Se pedirem apenas o prompt, entregue o texto completo sem exigir conexão nem iniciar uma implantação.
 - Para planilhas, produtos, opções, fotos e textos, leia [Catálogo](references/catalogo.md).
 - Para o visual, parta de [Tema e publicação](references/tema.md). Uma loja existente precisa de uma cópia da versão atual. O modelo em `assets/tema` serve para projetos novos.
 - Para usar o terminal local ou o conector que a pessoa já vinculou, leia [Conexão e comandos](references/conexao.md). A CLI incluída é `scripts/mavi.mjs`, relativa a este arquivo. Não baixe programas nem instale dependências.

@@ -1,6 +1,16 @@
 # Mavi para lojistas
 
-Monte uma vitrine, compare seu catálogo com o que já está cadastrado e confira o que muda antes de publicar. O plugin combina uma habilidade para o assistente, um tema inicial em Liquid e ferramentas de terminal. Funciona com Codex e Claude Code.
+Monte uma vitrine estática ou animada, concilie seu catálogo e vincule fotos e vídeos aos produtos certos. O plugin combina uma habilidade para o assistente, um tema em Liquid e ferramentas de terminal para Codex e Claude Code.
+
+**[Abrir o prompt completo para criar uma loja animada](plugins/mavi/skills/mavi/references/loja-animada.md)** · [Como funciona a primeira conversa](plugins/mavi/skills/mavi/references/abertura.md) · [Roteiro de vídeo e movimento](plugins/mavi/skills/mavi/references/movimento.md)
+
+## Primeira conversa
+
+> Quero montar minha loja animada na Mavi. Confira a conexão e me pergunte o que falta para começarmos com um produto piloto.
+
+Sempre que você chamar a habilidade em uma nova conversa, ela deve conferir qual loja está conectada e perguntar pelo objetivo. Para uma implantação, ela também pede o logo, o Instagram oficial, a base de informações, o catálogo, fotos, vídeos e uma referência de movimento. Você pode enviar o que já tem e indicar o restante depois. Com tudo preenchido, basta confirmar o destino e o piloto.
+
+O plugin funciona quando você o chama. A instalação não monitora conversas nem abre contas. Em outro assistente, copie o [prompt completo](plugins/mavi/skills/mavi/references/loja-animada.md) ou carregue a habilidade se houver suporte. A [ficha em branco](plugins/mavi/skills/mavi/assets/exemplo/ficha.json) é opcional e fica no seu ambiente. Para organizar fotos, capas e vídeos por produto, use o [controle de mídias](plugins/mavi/skills/mavi/assets/exemplo/midias.csv).
 
 ## Instalação
 
@@ -36,12 +46,15 @@ Se quiser executar o exemplo manualmente, use Node.js 22.18 ou posterior. Não h
 
 ```sh
 cd plugins/mavi/skills/mavi
+node scripts/mavi.mjs comecar --local
+node scripts/mavi.mjs prompt
 node scripts/mavi.mjs simular assets/exemplo/itens.json assets/exemplo/destino.json
 node scripts/mavi.mjs iniciar ../../../../../minha-loja-v01
 node scripts/mavi.mjs tema-local ../../../../../minha-loja-v01/tema
+node scripts/mavi.mjs iniciar-animado ../../../../../minha-loja-animada-v01
 ```
 
-A simulação preserva o preço cadastrado do caderno, aponta o bloco como candidato a cadastro inativo e sinaliza as medidas ausentes do envelope. O segundo comando cria uma pasta nova ao lado do repositório. A verificação local não envia o tema.
+A simulação preserva o preço cadastrado do caderno, aponta o bloco como candidato a cadastro inativo e sinaliza as medidas ausentes do envelope. Cada modelo cria uma pasta nova ao lado do repositório. A verificação local não envia o tema. A versão animada acrescenta movimento em CSS com suporte à preferência de movimento reduzido. Vídeos específicos exigem a mídia cadastrada na Mavi e o [mapa de cenas](plugins/mavi/skills/mavi/assets/exemplo/cenas.json) da sua loja.
 
 ## Veja o tema Origem
 

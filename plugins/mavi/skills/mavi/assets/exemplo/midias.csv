@@ -1,0 +1,3 @@
+sku,slug,posicao,tipo,arquivo,origem,direito_de_uso,descricao,instante,acao,estado_final,arquivo_id,chave_video,cadastrado,vinculado,visivel,reproduzido
+EX-01,caderno,1,foto,capa.png,exemplo,pendente,Caderno fechado,,,,,,nao,nao,nao,na
+EX-01,caderno,2,video,abrir.mp4,exemplo,pendente,Abertura do caderno,0-2s,Abrir a capa,Costura visível,,costura-do-caderno,nao,nao,nao,nao

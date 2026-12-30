@@ -1,0 +1,33 @@
+/* Movimento opcional da vitrine. O conteúdo está visível mesmo sem animação. */
+@keyframes origem-entrada {
+  from { opacity: .45; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes origem-luz {
+  from { transform: scale(1.035); }
+  to { transform: scale(1); }
+}
+.origem .og-filme:not(:empty) {
+  max-width: 100%;
+  margin-block: var(--ritmo);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .origem {
+    .og-capa .og-texto, .og-compra .og-titulo, &.og-interna .og-titulo {
+      animation: origem-entrada .42s cubic-bezier(.2,.65,.3,1) both;
+    }
+    .og-capa .og-foto { overflow: hidden; }
+    .og-capa .og-foto img { animation: origem-luz .8s ease-out both; }
+    .og-galeria { scroll-behavior: smooth; }
+    .og-conhecer span, .og-detalhe img { transition: transform .22s ease-out; }
+    .og-conhecer:focus-visible span { transform: translateX(.32em); }
+    .og-detalhe:focus-visible img { transform: translateY(-3px); }
+    @media (hover: hover) and (pointer: fine) {
+      .og-conhecer:hover span { transform: translateX(.32em); }
+      .og-detalhe:hover img { transform: translateY(-3px); }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .origem .og-galeria { scroll-behavior: auto; }
+}

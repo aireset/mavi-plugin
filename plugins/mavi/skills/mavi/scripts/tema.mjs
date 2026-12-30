@@ -2,6 +2,7 @@ import { lstatSync, readdirSync, readFileSync, mkdirSync, writeFileSync, cpSync 
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { arquivoJSON, exigir, idValido, requisicao, resumo } from './servico.mjs'
+import { conferirCenas, incluirMovimento, validarCenas } from './movimento.mjs'
 
 const API = '/api/v1/tema'
 const pastas = {
@@ -128,12 +129,27 @@ const local = (destino, origem) => {
   })
   return join(destino, 'tema')
 }
-export function iniciar(destino) {
+export function iniciar(destino, animado = false, cenas) {
+  if (cenas !== undefined) {
+    exigir(animado, 'O mapa exige o modelo animado.')
+    validarCenas(cenas)
+  }
   const modelo = fileURLToPath(new URL('../assets/tema/', import.meta.url))
-  const arquivos = lerTema(modelo)
-  const pasta = local(destino, { novo: true })
+  lerTema(modelo)
+  const pasta = local(destino, { novo: true, cenas })
   cpSync(modelo, pasta, { recursive: true, force: false, errorOnExist: true })
-  return { pasta, arquivos: arquivos.length, estado: 'Novo tema local. Nenhum envio.' }
+  if (animado) incluirMovimento(pasta, cenas)
+  return {
+    pasta,
+    arquivos: lerTema(pasta).length,
+    ...(animado
+      ? {
+          movimento: 'CSS com movimento reduzido',
+          videos: cenas ? 'Conferir mídias e chaves no painel' : 'Sem vídeos',
+        }
+      : {}),
+    estado: 'Novo tema local. Nenhum envio.',
+  }
 }
 export async function versoes() {
   const { versoes } = await requisicao(API + '/versoes')
@@ -186,11 +202,12 @@ export async function rascunho(loja, destino, aprovacao) {
           origem.publicada === atual.publicada,
     'A origem diverge da loja ou da versão atual. Baixe para outra pasta e reconcilie as mudanças.',
   )
+  const arquivos = lerTema(join(destino, 'tema'))
+  if (origem.cenas !== undefined) await conferirCenas(origem.cenas, loja, arquivos)
   const anterior = novo
     ? null
     : await baixar(atual.rascunho ? 'rascunho' : 'publicada', atual.rascunho ?? atual.publicada)
   exigir(novo || anterior.hashPacote === origem.hashPacote, 'Rascunho mudou. Baixe de novo.')
-  const arquivos = lerTema(join(destino, 'tema'))
   const mapa = new Map(anterior?.arquivos.map((x) => [x.caminho, x.base64]))
   const alterados = []
   for (const { caminho, base64 } of arquivos) {

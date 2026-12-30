@@ -1,7 +1,7 @@
 {
   "name": "mavi",
-  "version": "1.0.1",
-  "description": "Organize o catálogo, crie a identidade da vitrine e valide o tema da sua loja Mavi.",
+  "version": "1.1.0",
+  "description": "Confira a conexão, organize o catálogo e crie uma vitrine Mavi com fotos, vídeos e animações para a sua marca.",
   "author": {
     "name": "Grupo Mali"
   },
@@ -10,13 +10,14 @@
     "mavi",
     "ecommerce",
     "catalogo",
-    "liquid"
+    "liquid",
+    "animacao"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Mavi",
-    "shortDescription": "Prepare catálogo e tema da sua loja",
-    "longDescription": "Organize o catálogo, crie a identidade da vitrine e valide o tema da sua loja Mavi.",
+    "shortDescription": "Monte sua loja com catálogo e movimento",
+    "longDescription": "Confira a conexão, organize o catálogo e crie uma vitrine Mavi com fotos, vídeos e animações para a sua marca.",
     "developerName": "Grupo Mali",
     "category": "Productivity",
     "capabilities": [
@@ -24,9 +25,9 @@
       "Write"
     ],
     "defaultPrompt": [
-      "Revise o catálogo da minha loja Mavi por SKU.",
-      "Prepare uma vitrine Mavi com as cores da minha marca.",
-      "Confira a loja antes de publicar."
+      "Confira a conexão da minha loja Mavi e pergunte pelo logo, Instagram e catálogo.",
+      "Monte minha loja animada na Mavi. Vamos começar pelo produto piloto.",
+      "Retome minha vitrine Mavi e confira o que falta publicar."
     ]
   }
 }

@@ -35,6 +35,21 @@ O valor de conferência é reproduzível e serve para detectar divergências. N�
 
 Confira o piloto e os vínculos. Depois processe o lote aprovado em sequência, interrompendo no primeiro resultado incerto e anotando os SKUs confirmados. Na retomada compare a loja de novo. A deduplicação temporária não protege uma repetição tardia. Cadastros novos nascem inativos. Para ativar, use outra aprovação e uma lista explícita em `propor_ativacao_produtos`, por exemplo `{"acao":"ativar","skus":["EX-02"]}`. Produtos variáveis, kits e alterações não suportadas pela CLI ficam no painel.
 
+## Enviar uma foto com segurança
+
+Para arquivos já disponíveis na Mavi, reutilize o ID da biblioteca. Se a imagem for nova, confira o direito de uso, o produto, o enquadramento, as informações do rótulo e a ausência de dados privados e metadados de localização. Preparar a foto confere tamanho, assinatura do formato, SKU e destino. O envio posterior grava o arquivo original na biblioteca. A CLI aceita um JPG, PNG ou WebP local de até 5 MiB, sem links, por vez.
+
+```sh
+node scripts/mavi.mjs foto-preparar 42 EX-02 /fotos/frente.png
+node scripts/mavi.mjs foto-enviar 42 EX-02 /fotos/frente.png CONFIRMACAO
+```
+
+Só rode o segundo comando depois de mostrar a foto, a loja, o SKU e o efeito e obter autorização. O envio usa o identificador calculado na preparação e um nome derivado do conteúdo. Ele exige uma conexão que já permita identificar a loja, ler o catálogo e enviar imagens à biblioteca. A permissão de envio é explícita (`produtos:imagens:escrever`). Não amplie permissões nem troque de chave por conta própria. Se a loja não oferecer essa combinação, faça o envio pelo painel autorizado e use o ID registrado ali.
+
+Confira a imagem no painel. O retorno `camposParaProposta` contém o SKU e o ID para a etapa seguinte. Salve apenas esse objeto em um JSON privado e prepare `propor_imagem_produto` com o procedimento do piloto. O envio à biblioteca e o vínculo ao produto são operações distintas. Uma chave restrita a arquivos pode não ter acesso ao MCP. Nesse caso vincule no painel e releia. Não reenvie a imagem para tentar corrigir o vínculo.
+
+Preserve os IDs anteriores e confira a nova posição, o texto alternativo, a capa e os vídeos. Não substitua toda a galeria para acrescentar uma imagem. Em falha de rede, confira o nome e o tamanho na biblioteca antes de agir. Para vídeos de tema e o controle de mídias por SKU, siga [Movimento](movimento.md).
+
 ## Fotos e textos
 
 - Guarde referência, origem, direitos, dimensões, ID da mídia e ordem por SKU. Prefira acrescentar. Para um produto com quatro fotos, preserve essas quatro antes de propor outras duas. Reaproveite IDs da biblioteca da loja em `propor_imagem_produto`. A CLI restringe a galeria a texto alternativo ou reordenação, sem remoção. Releia com `ver_produto` antes e depois.

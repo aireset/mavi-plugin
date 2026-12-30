@@ -1,12 +1,18 @@
 #!/usr/bin/env node
+import { readFileSync } from 'node:fs'
 import { arquivoJSON, catalogo, exigir, identificar } from './servico.mjs'
 import { conciliar, descobrir, ler, propor } from './catalogo.mjs'
+import { comecar } from './conversa.mjs'
+import { foto } from './foto.mjs'
 import { extrair, iniciar, lerTema, publicar, rascunho, versoes } from './tema.mjs'
 
 const ajuda = [
   'Mavi · use Node.js 22.18 ou posterior',
+  '  comecar [FICHA.json] [--local]   Confere só a identidade se houver chave. --local usa zero rede.',
   'Sem conexão',
+  '  prompt   Mostra o roteiro completo da loja animada.',
   '  iniciar PASTA_NOVA',
+  '  iniciar-animado PASTA_NOVA [CENAS.json]',
   '  tema-local PASTA_DO_TEMA',
   '  simular ITENS.json DESTINO.json',
   'Com a chave de uma loja no ambiente privado MAVI_CHAVE',
@@ -16,6 +22,8 @@ const ajuda = [
   '  ler LOJA FERRAMENTA [CAMPOS.json]',
   '  preparar LOJA FERRAMENTA CAMPOS.json',
   '  aplicar LOJA FERRAMENTA CAMPOS.json CONFIRMACAO',
+  '  foto-preparar LOJA SKU FOTO',
+  '  foto-enviar LOJA SKU FOTO CONFIRMACAO',
   '  versoes LOJA',
   '  baixar LOJA PASTA_NOVA',
   '  validar LOJA PASTA',
@@ -27,6 +35,9 @@ const ajuda = [
 ]
 const aridade = {
   iniciar: 1,
+  'iniciar-animado': 1,
+  'foto-preparar': 3,
+  'foto-enviar': 4,
   'tema-local': 1,
   simular: 2,
   identidade: 0,
@@ -45,12 +56,26 @@ const aridade = {
 
 async function executar([cmd, ...args]) {
   if (!cmd || cmd === 'ajuda' || cmd === '--help') return { ajuda }
+  if (cmd === 'prompt' && !args.length) {
+    const roteiro = readFileSync(new URL('../references/loja-animada.md', import.meta.url), 'utf8')
+    return { ajuda: roteiro.trimEnd().split('\n') }
+  }
+  if (cmd === 'comecar') {
+    const local = args.at(-1) === '--local'
+    if (local) args.pop()
+    exigir(args.length <= 1 && !args[0]?.startsWith('-'), 'Use comecar [FICHA.json] [--local].')
+    return comecar(args.length ? arquivoJSON(args[0]) : {}, local)
+  }
   exigir(
-    Object.hasOwn(aridade, cmd) && (args.length === aridade[cmd] || (cmd === 'ler' && args.length === 3)),
+    Object.hasOwn(aridade, cmd) &&
+      (args.length === aridade[cmd] ||
+        (cmd === 'ler' && args.length === 3) ||
+        (cmd === 'iniciar-animado' && args.length === 2)),
     'Comando ou parâmetros inválidos. Consulte ajuda.',
   )
   const [id, a, b, c] = args
   if (cmd === 'iniciar') return iniciar(id)
+  if (cmd === 'iniciar-animado') return iniciar(id, true, a === undefined ? undefined : arquivoJSON(a))
   if (cmd === 'tema-local')
     return {
       arquivos: lerTema(id).length,
@@ -70,6 +95,9 @@ async function executar([cmd, ...args]) {
     case 'preparar':
     case 'aplicar':
       return propor(loja, a, arquivoJSON(b), c)
+    case 'foto-preparar':
+    case 'foto-enviar':
+      return foto(loja, a, b, c)
     case 'versoes':
       return { loja, ...(await versoes()) }
     case 'baixar':

@@ -30,23 +30,32 @@ const erros = {
   422: 'O servidor recusou os dados.',
   429: 'Limite de chamadas atingido. Confira o estado antes de continuar.',
 }
-export async function requisicao(rota, corpo) {
+export async function requisicao(rota, corpo, tipoImagem) {
   const chave = process.env.MAVI_CHAVE
   exigir(
     chave && /^[a-zA-Z0-9_-]{20,160}$/.test(chave),
     'Defina MAVI_CHAVE no ambiente privado do processo. Nunca envie o valor pelo chat.',
   )
   const url = new URL(rota, CENTRAL)
+  const foto = url.pathname === '/api/v1/imagens'
   exigir(
     url.origin === CENTRAL &&
-      /^\/api\/(?:mcp$|v1\/(?:identidade|produtos|tema(?:\/(?:validar|versoes|backups|publicar))?)$)/.test(
-        url.pathname,
-      ),
+      !url.username &&
+      !url.password &&
+      !url.hash &&
+      (foto
+        ? Buffer.isBuffer(corpo) &&
+          ['image/png', 'image/jpeg', 'image/webp'].includes(tipoImagem) &&
+          /^\?nome=foto-[a-f0-9]{16}\.(?:jpg|png|webp)$/.test(url.search)
+        : tipoImagem === undefined &&
+          /^\/api\/(?:mcp$|v1\/(?:identidade|produtos|tema(?:\/(?:validar|versoes|backups|publicar))?)$)/.test(
+            url.pathname,
+          )),
     'Rota fora do escopo.',
   )
   const post = corpo !== undefined
   const headers = { Authorization: 'Bearer ' + chave, Accept: 'application/json, text/event-stream' }
-  if (post) headers['Content-Type'] = 'application/json'
+  if (post) headers['Content-Type'] = tipoImagem ?? 'application/json'
   let res, texto
   try {
     res = await fetch(url, {
@@ -55,7 +64,7 @@ export async function requisicao(rota, corpo) {
       redirect: 'error',
       cache: 'no-store',
       signal: AbortSignal.timeout(65_000),
-      body: post ? JSON.stringify(corpo) : undefined,
+      body: foto ? corpo : post ? JSON.stringify(corpo) : undefined,
     })
     const limite = 30 * 1024 * 1024
     const partes = []

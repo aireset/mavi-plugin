@@ -1,7 +1,7 @@
 {
   "name": "mavi",
-  "version": "1.0.1",
-  "description": "Organize o catálogo, crie a identidade da vitrine e valide o tema da sua loja Mavi.",
+  "version": "1.1.0",
+  "description": "Confira a conexão, organize o catálogo e crie uma vitrine Mavi com fotos, vídeos e animações para a sua marca.",
   "author": {
     "name": "Grupo Mali"
   },
@@ -10,6 +10,7 @@
     "mavi",
     "ecommerce",
     "catalogo",
-    "liquid"
+    "liquid",
+    "animacao"
   ]
 }

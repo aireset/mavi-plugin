@@ -20,8 +20,8 @@ const escritas = {
 }
 const texto = (x) => typeof x === 'string' && x.trim() !== '' && x === x.trim()
 const lista = (x) => Array.isArray(x) && x.length > 0
-const sku = (x) => texto(x) && x.length <= 120 && !/[\s,\u0000-\u001f]/u.test(x)
-const normal = (x) =>
+export const sku = (x) => texto(x) && x.length <= 120 && !/[\s,\u0000-\u001f]/u.test(x)
+export const normal = (x) =>
   String(x ?? '')
     .trim()
     .normalize('NFKC')
@@ -32,7 +32,7 @@ const dinheiro = (x) =>
   Number.isFinite(x) && x >= 0 && Number.isSafeInteger(Math.round(x * 100)) && Math.round(x * 100) / 100 === x
 const dimensoes = ['peso_gramas', 'comprimento_cm', 'largura_cm', 'altura_cm']
 
-function indice(produtos) {
+export function indice(produtos) {
   const mapa = new Map()
   for (const p of produtos) {
     exigir(

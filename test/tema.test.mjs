@@ -82,6 +82,16 @@ test('projeto local novo tem cinco páginas, layout nativo e não sobrescreve um
   for (const c of ['comprar', 'frete']) assert.ok(produto.includes("{% componente '" + c + "' %}"))
   assert.equal(rede.length, 0)
 })
+test('a ficha de produto alinha a quantidade ao botão de compra sem trocar os controles nativos', () => {
+  iniciar(projeto)
+  const produto = readFileSync(arquivo('secoes/produto.liquid'), 'utf8')
+  const estilo = readFileSync(arquivo('estilos/tema.scss'), 'utf8')
+  assert.match(produto, /class="og-compra"[\s\S]*?{% componente 'comprar' %}/)
+  const regra = estilo.match(/\.og-compra\s*{\s*div:has\(> input\[type="number"\]\):has\(\+ \.v-botao-compra\),\s*\.v-botao-compra\s*{([^}]+)}/)
+  assert.ok(regra, 'O ajuste deve atingir apenas a quantidade ao lado do botão na ficha')
+  assert.match(regra[1], /\bheight:\s*auto\b/)
+  assert.match(regra[1], /min-height:\s*52px\b/)
+})
 test('rejeita manifesto vazio, folha principal ausente e página sem layout', () => {
   const modelo = iniciar(projeto).pasta
   const arquivo = join(modelo, 'tema.json')

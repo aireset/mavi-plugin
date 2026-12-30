@@ -69,6 +69,12 @@
   }
   .og-produto,.og-sobre { display: grid; align-items: start; gap: calc(var(--ritmo) * 1.7); grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
   .og-compra .og-preco { margin-bottom: 24px; }
+  .og-compra {
+    div:has(> input[type="number"]):has(+ .v-botao-compra), .v-botao-compra {
+      height: auto;
+      min-height: 52px;
+    }
+  }
   .og-galeria {
     display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin;
     a { flex: 0 0 100%; scroll-snap-align: start; scroll-margin-block: 10rem; cursor: zoom-in; }
@@ -106,4 +112,8 @@
     .og-preco { font-size: .84rem; }
   }
   @media (max-width: 340px) { .og-grade { grid-template-columns: minmax(0, 1fr); } }
+}
+
+@media (max-width: 380px) {
+  .v-newsletter-campos, .v-newsletter-campos input { min-width: 0; }
 }

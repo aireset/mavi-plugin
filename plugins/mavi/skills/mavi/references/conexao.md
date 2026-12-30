@@ -1,5 +1,7 @@
 # Conexão e comandos
 
+Em toda conversa iniciada pelo plugin, consulte a [abertura guiada](abertura.md). Uma verificação de identidade não libera alterações no catálogo. Se a pessoa pedir trabalho local, use `comecar --local`. Se a conexão configurada for ambígua, pergunte qual deseja usar antes de acessá-la.
+
 ## Conta existente
 
 O responsável entra no [painel da Mavi](https://mavi.grupomali.com.br/manager/entrar), seleciona a empresa e confere seu acesso. Se faltar um recurso, indique a operação bloqueada e a permissão a verificar. Continue as etapas locais. Não tente configurar a cobrança da plataforma.

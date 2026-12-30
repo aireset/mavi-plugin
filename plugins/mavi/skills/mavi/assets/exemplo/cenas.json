@@ -1,0 +1,9 @@
+{
+  "tenantId": 42,
+  "origem": "https://papelaria.example",
+  "inicio": "oficina-de-papel",
+  "produtos": [
+    { "sku": "EX-01", "slug": "caderno", "chave": "costura-do-caderno" },
+    { "sku": "EX-02", "slug": "bloco-sem-pauta", "chave": "destacar-uma-folha" }
+  ]
+}
