@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mavi",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Confira a conexão, organize o catálogo e crie uma vitrine Mavi com fotos, vídeos e animações para a sua marca.",
   "author": {
     "name": "Grupo Mali"

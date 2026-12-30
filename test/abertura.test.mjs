@@ -134,6 +134,9 @@ test('o marketplace e os três manifestos distribuem a mesma versão e a abertur
     assert.equal(item.name, 'mavi')
   }
   assert.deepEqual(codex.interface, portatil.extensions['com.openai'].interface)
+  const avulsa = ler('agents/openai.yaml')
+  assert.ok(avulsa.includes(codex.interface.shortDescription))
+  assert.match(avulsa, /default_prompt: "Use \$mavi .*conexão.*logo.*Instagram.*catálogo.*piloto/)
   assert.match(codex.interface.defaultPrompt[0], /conexão.*logo.*Instagram.*catálogo/i)
   assert.ok(codex.interface.defaultPrompt.some((s) => s.includes('animada')))
   for (const ref of ['abertura', 'loja-animada', 'movimento'])

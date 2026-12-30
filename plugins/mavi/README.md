@@ -1,6 +1,12 @@
 # Mavi para lojistas
 
-Em versões recentes do Claude Code, instale com `/plugin install mavi --marketplace aireset/mavi-plugin`. No Codex, adicione `aireset/mavi-plugin` à lista de catálogos e instale `mavi@mavi-lojas`.
+Veja a [instalação para Codex e Claude Code](https://github.com/aireset/mavi-plugin#instalação). Nas versões recentes do Claude Code, você também pode usar `/plugin install mavi --marketplace aireset/mavi-plugin`. Em uma nova conversa, chame `$mavi` no Codex ou `/mavi:mavi` no Claude Code.
+
+> Confira se estou conectado à loja certa. Pergunte pelo logo, Instagram, informações da marca, catálogo, fotos e vídeos. Quero começar por um produto piloto.
+
+O assistente deve confirmar a loja e aproveitar as respostas que você já forneceu. Se precisar, use a [ficha inicial](skills/mavi/assets/exemplo/ficha.json). Você pode trabalhar sem rede e deixar os materiais que ainda não tem para depois.
+
+Para uma vitrine animada, abra o [prompt completo](skills/mavi/references/loja-animada.md), o [guia de movimento](skills/mavi/references/movimento.md) e o [controle de mídias por produto](skills/mavi/assets/exemplo/midias.csv). Para copiar o prompt no terminal, rode `node skills/mavi/scripts/mavi.mjs prompt`.
 
 Use a [habilidade Mavi](skills/mavi/SKILL.md) para montar a vitrine de uma loja, comparar produtos por SKU, organizar as fotos e revisar um tema Liquid. Comece com os [dados fictícios](skills/mavi/assets/exemplo) e peça uma comparação local. O [modelo Origem](skills/mavi/assets/tema) contém cinco tipos de página e usa o carrinho e o checkout da plataforma.
 

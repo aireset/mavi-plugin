@@ -1,4 +1,4 @@
 interface:
   display_name: "Mavi"
-  short_description: "Prepare catálogo e tema da sua loja"
-  default_prompt: "Use $mavi para organizar o catálogo e preparar a vitrine da minha loja."
+  short_description: "Monte sua loja com catálogo e movimento"
+  default_prompt: "Use $mavi para conferir a conexão da loja e me perguntar pelo logo, Instagram, catálogo, fotos, vídeos e produto piloto."
