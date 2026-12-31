@@ -11,6 +11,7 @@ const ajuda = [
   '  comecar [FICHA.json] [--local]   Confere só a identidade se houver chave. --local usa zero rede.',
   'Sem conexão',
   '  prompt   Mostra o roteiro completo da loja animada.',
+  '  prompt-cinema   Mostra o roteiro de montagem por rolagem.',
   '  iniciar PASTA_NOVA',
   '  iniciar-animado PASTA_NOVA [CENAS.json]',
   '  tema-local PASTA_DO_TEMA',
@@ -56,8 +57,9 @@ const aridade = {
 
 async function executar([cmd, ...args]) {
   if (!cmd || cmd === 'ajuda' || cmd === '--help') return { ajuda }
-  if (cmd === 'prompt' && !args.length) {
-    const roteiro = readFileSync(new URL('../references/loja-animada.md', import.meta.url), 'utf8')
+  if ((cmd === 'prompt' || cmd === 'prompt-cinema') && !args.length) {
+    const nome = cmd === 'prompt' ? 'loja-animada' : 'cinema'
+    const roteiro = readFileSync(new URL('../references/' + nome + '.md', import.meta.url), 'utf8')
     return { ajuda: roteiro.trimEnd().split('\n') }
   }
   if (cmd === 'comecar') {

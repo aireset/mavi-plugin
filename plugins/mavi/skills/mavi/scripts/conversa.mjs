@@ -2,6 +2,8 @@ import { exigir, identificar, idValido, objeto } from './servico.mjs'
 
 // Cada execução começa sem estado. A ficha só indica o que já foi informado.
 // Nenhum texto, caminho ou link da ficha é retransmitido.
+const estilo =
+  'Você prefere uma loja tradicional, com visual clean e foco no catálogo, ou cinematográfica, com animação ao rolar a página? Se quiser, posso recomendar uma opção.'
 const grupos = [
   [
     ['marca', 'o nome da marca'],
@@ -18,12 +20,9 @@ const grupos = [
     ['fotos', 'as fotos dos produtos e banners'],
     ['videos', 'os vídeos com suas capas'],
   ],
-  [
-    ['movimento', 'sua preferência por animação ou vitrine estática'],
-    ['piloto', 'um produto piloto com as etapas reais que devemos mostrar'],
-  ],
+  [['piloto', 'um produto piloto com as etapas reais que devemos mostrar']],
 ]
-const campos = new Set(['tenantId', 'origem', ...grupos.flat().map(([campo]) => campo)])
+const campos = new Set(['tenantId', 'origem', 'movimento', ...grupos.flat().map(([campo]) => campo)])
 
 export async function comecar(ficha = {}, local = false) {
   exigir(
@@ -37,7 +36,7 @@ export async function comecar(ficha = {}, local = false) {
       (typeof ficha.origem === 'string' && /^https:\/\/[a-z0-9.-]+$/i.test(ficha.origem)),
     'Informe a origem HTTPS já verificada ou deixe o campo nulo.',
   )
-  for (const [campo] of grupos.flat())
+  for (const [campo] of [...grupos.flat(), ['movimento']])
     exigir(
       ficha[campo] == null || typeof ficha[campo] === 'string',
       'Preencha a ficha com texto ou deixe em branco.',
@@ -45,13 +44,13 @@ export async function comecar(ficha = {}, local = false) {
   const aberturas = ['Pode confirmar', 'Pode enviar', 'Onde encontro', 'Pode indicar']
   const lista = new Intl.ListFormat('pt-BR')
   const perguntas = grupos.flatMap((grupo, i) => {
-    const faltam = grupo.filter(([k]) => !ficha[k]?.trim()).map(([, label]) => label)
+    const faltam = grupo.filter(([k]) => k !== 'movimento' && !ficha[k]?.trim()).map(([, label]) => label)
     return faltam.length ? [aberturas[i] + ' ' + lista.format(faltam) + '?'] : []
   })
   const resultado = (conexao, confirmar, loja) => ({
     conexao,
     ...(loja ? { loja } : {}),
-    perguntas: [confirmar, ...perguntas],
+    perguntas: [confirmar, ...(!ficha.movimento?.trim() ? [estilo] : []), ...perguntas],
     etapa: 'Conferência inicial. Nenhuma alteração enviada. Confirme o destino antes de continuar.',
   })
   if (local) return resultado('local', 'Para qual loja vamos preparar os arquivos locais?')

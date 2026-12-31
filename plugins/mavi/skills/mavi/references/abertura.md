@@ -2,6 +2,12 @@
 
 Comece por aqui em cada nova conversa em que a pessoa invocar a habilidade, inclusive pela tela inicial do plugin. Não instale um processo que monitora outras conversas. A identidade do operador, o destino e as autorizações não passam de uma conversa para outra.
 
+## Escolha do visual na implantação
+
+“Você prefere uma loja tradicional, com visual clean e foco no catálogo, ou cinematográfica, com animação ao rolar a página? Se quiser, posso recomendar uma opção.”
+
+Consulte o [guia de estilos](estilos.md). Registre a escolha em `movimento`. Se já houver uma escolha, confirme-a ao retomar.
+
 ## Escolha um único modo
 
 | Situação | O que conferir primeiro |

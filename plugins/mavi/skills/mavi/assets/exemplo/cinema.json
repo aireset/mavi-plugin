@@ -1,0 +1,7 @@
+{
+  "tenantId": 42,
+  "origem": "https://papelaria.example",
+  "produtos": [
+    { "sku": "EX-01", "slug": "caderno", "camadas": ["Contracapa", "Miolo", "Capa", "Espiral"] }
+  ]
+}

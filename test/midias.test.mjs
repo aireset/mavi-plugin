@@ -187,3 +187,37 @@ test('se o retorno da biblioteca não corresponde à loja e ao formato, não ten
   }
   assert.equal(envios().length, 3)
 })
+
+const cinema = () => JSON.parse(readFileSync(new URL('cinema.json', exemplos)))
+test('a montagem exige partes e foto final, permite vídeo em outro SKU e preserva a compra', async () => {
+  const cenas = cinema()
+  cenas.produtos.push(mapa().produtos[1])
+  const { pasta, imagensParaAdicionarEmAssets: nomes } = iniciar(projeto, true, cenas)
+  assert.equal(nomes.length, 5)
+  assert.match(ler(pasta, 'secoes/inicio.liquid'), /cena-caderno-final/)
+  const produto = ler(pasta, 'secoes/produto.liquid')
+  assert.match(produto, /when 'caderno'.*Contracapa.*Miolo.*Espiral/)
+  assert.match(produto, /componente 'comprar'/)
+  assert.match(produto, /destacar-uma-folha/)
+  await assert.rejects(rascunho(loja, projeto), /WebP/)
+  for (const nome of nomes)
+    writeFileSync(join(pasta, 'assets', nome), readFileSync(new URL('caderno/' + nome, exemplos)))
+  produtos[0].sku = 'errado'
+  await assert.rejects(rascunho(loja, projeto), /SKU/)
+  produtos[0].sku = 'EX-01'
+  writeFileSync(join(pasta, 'assets', nomes[0]), png)
+  await assert.rejects(rascunho(loja, projeto), /WebP/)
+  assert.ok(rede.every(([, metodo]) => metodo === 'GET'))
+})
+
+test('recusa camadas ambíguas ou com código antes de criar a pasta', () => {
+  for (const camada of ['<script>', '{{ loja }}', 'X'.repeat(33), '../foto', null]) {
+    const cenas = cinema()
+    cenas.produtos[0].camadas[0] = camada
+    assert.throws(() => iniciar(projeto, true, cenas))
+    assert.ok(!existsSync(projeto))
+  }
+  const cenas = cinema()
+  cenas.produtos[0].chave = 'extra'
+  assert.throws(() => validarCenas(cenas))
+})

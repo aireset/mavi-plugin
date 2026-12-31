@@ -4,9 +4,19 @@ Monte uma vitrine estática ou animada, concilie seu catálogo e vincule fotos e
 
 **[Abrir o prompt completo para criar uma loja animada](plugins/mavi/skills/mavi/references/loja-animada.md)** · [Como funciona a primeira conversa](plugins/mavi/skills/mavi/references/abertura.md) · [Roteiro de vídeo e movimento](plugins/mavi/skills/mavi/references/movimento.md)
 
+## Tradicional ou cinematográfica?
+
+Na primeira conversa de criação, a Mavi pergunta qual experiência você prefere. Se ainda estiver em dúvida, peça uma recomendação com base no seu negócio, no público e nos materiais disponíveis.
+
+- **Tradicional** com fotos em destaque, catálogo leve e compra direta.
+- **Cinematográfica** com profundidade na capa e montagem que avança e volta com a rolagem. A foto final aparece quando as partes se encaixam.
+- **Híbrida** com uma experiência especial para destaques e páginas simples para os outros produtos.
+
+[Escolher um estilo e testar o exemplo do caderno](plugins/mavi/skills/mavi/references/estilos.md) · [Copiar o prompt cinematográfico](plugins/mavi/skills/mavi/references/cinema.md)
+
 ## Primeira conversa
 
-> Quero montar minha loja animada na Mavi. Confira a conexão e me pergunte o que falta para começarmos com um produto piloto.
+> Quero criar uma loja na Mavi. Confira a conexão, conheça minha marca e me ajude a escolher o visual.
 
 Sempre que você chamar a habilidade em uma nova conversa, ela deve conferir qual loja está conectada e perguntar pelo objetivo. Para uma implantação, ela também pede o logo, o Instagram oficial, a base de informações, o catálogo, fotos, vídeos e uma referência de movimento. Você pode enviar o que já tem e indicar o restante depois. Com tudo preenchido, basta confirmar o destino e o piloto.
 
@@ -52,6 +62,8 @@ node scripts/mavi.mjs simular assets/exemplo/itens.json assets/exemplo/destino.j
 node scripts/mavi.mjs iniciar ../../../../../minha-loja-v01
 node scripts/mavi.mjs tema-local ../../../../../minha-loja-v01/tema
 node scripts/mavi.mjs iniciar-animado ../../../../../minha-loja-animada-v01
+node scripts/mavi.mjs prompt-cinema
+node scripts/mavi.mjs iniciar-animado ../../../../../meu-caderno-v01 assets/exemplo/cinema.json
 ```
 
 A simulação preserva o preço cadastrado do caderno, aponta o bloco como candidato a cadastro inativo e sinaliza as medidas ausentes do envelope. Cada modelo cria uma pasta nova ao lado do repositório. A verificação local não envia o tema. A versão animada acrescenta movimento em CSS com suporte à preferência de movimento reduzido. Vídeos específicos exigem a mídia cadastrada na Mavi e o [mapa de cenas](plugins/mavi/skills/mavi/assets/exemplo/cenas.json) da sua loja.

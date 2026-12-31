@@ -2,7 +2,7 @@ import { lstatSync, readdirSync, readFileSync, mkdirSync, writeFileSync, cpSync 
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { arquivoJSON, exigir, idValido, requisicao, resumo } from './servico.mjs'
-import { conferirCenas, incluirMovimento, validarCenas } from './movimento.mjs'
+import { fotosCinema, conferirCenas, incluirMovimento, validarCenas } from './movimento.mjs'
 
 const API = '/api/v1/tema'
 const pastas = {
@@ -145,7 +145,11 @@ export function iniciar(destino, animado = false, cenas) {
     ...(animado
       ? {
           movimento: 'CSS com movimento reduzido',
-          videos: cenas ? 'Conferir mídias e chaves no painel' : 'Sem vídeos',
+          ...(cenas && fotosCinema(cenas).length ? { imagensParaAdicionarEmAssets: fotosCinema(cenas) } : {}),
+          videos:
+            cenas?.inicio || cenas?.produtos.some((p) => p.chave)
+              ? 'Conferir mídias e chaves no painel'
+              : 'Sem vídeos',
         }
       : {}),
     estado: 'Novo tema local. Nenhum envio.',

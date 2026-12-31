@@ -1,4 +1,4 @@
 interface:
   display_name: "Mavi"
   short_description: "Monte sua loja com catálogo e movimento"
-  default_prompt: "Use $mavi para conferir a conexão da loja e me perguntar pelo logo, Instagram, catálogo, fotos, vídeos e produto piloto."
+  default_prompt: "Use $mavi para conferir a conexão da loja e me perguntar se prefiro loja tradicional ou cinematográfica, pelo logo, Instagram, catálogo, fotos, vídeos e produto piloto."

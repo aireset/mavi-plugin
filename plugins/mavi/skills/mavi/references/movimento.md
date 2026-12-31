@@ -1,5 +1,7 @@
 # Vitrine animada, vídeo e galeria
 
+Para montagem por rolagem com imagens transparentes, consulte o [guia de estilos](estilos.md) e o [roteiro cinematográfico](cinema.md). A variante com camadas usa um script local declarado no tema.
+
 O [prompt completo](loja-animada.md) orienta a conversa com o lojista. Use este guia ao executar o trabalho. O tema animado já tem movimento de entrada na capa e no título do produto, resposta ao foco e ao ponteiro nos cartões e navegação suave na galeria. A montagem de cada produto depende de fotos, vídeo ou animação específicos daquele SKU.
 
 ## Escolha a experiência pelo produto
@@ -50,7 +52,7 @@ Na validação remota de um tema novo, a CLI confere o mapa salvo em `origem.jso
 
 Confira o formato e o codec no navegador de destino. Aceitar o arquivo MP4 ou WebM no painel não garante reprodução. Nos ensaios locais com mídias sintéticas, o Chromium reproduziu os dois arquivos e o WebKit no Linux só decodificou o WebM. Se algum dispositivo não reproduzir o vídeo, preserve a foto, ajuste a codificação e teste de novo no aparelho-alvo.
 
-- Confira a abertura pelo cartão, busca e URL direta. Mantenha links de verdade. O destino deve carregar sem esperar a conclusão do efeito. Verifique voltar e avançar, nova aba, histórico, foco visível e ausência de atividade duplicada após navegar. Se o projeto já usa JavaScript de tema, siga `tema:pagina` e remova observadores e ouvintes antigos. A variante incluída usa CSS, sem adicionar scripts.
+- Confira a abertura pelo cartão, busca e URL direta. Mantenha links de verdade. O destino deve carregar sem esperar a conclusão do efeito. Verifique voltar e avançar, nova aba, histórico, foco visível e ausência de atividade duplicada após navegar. Se o projeto já usa JavaScript de tema, siga `tema:pagina` e remova observadores e ouvintes antigos. Sem camadas, a variante animada usa apenas CSS.
 - Teste o acionamento por ponteiro e em aparelho de toque. O componente nativo depende da visibilidade. Confira que o vídeo está tocando pelo avanço dos quadros, sem depender só da capa. Verifique que pausa ao sair de vista. Com movimento reduzido, confira a capa e o conteúdo sem animação. Teste também a falha de carregamento e um produto sem vídeo.
 - Compare o corte da capa no celular e no computador. Confira galeria com uma, várias ou nenhuma foto, setas fora da arte, cor do texto durante a rolagem e altura dos controles. Preserve o botão de compra e o preço acima de blocos longos. Confira a compra com variações depois de escolher uma opção.
 - Releia a versão publicada e teste o endereço público em sessão limpa. Verifique se as mídias servidas são as aprovadas e se as capas permanecem após nova sincronização. Informe separadamente o que foi recriado, o que foi reaproveitado e o que ainda precisa de material.

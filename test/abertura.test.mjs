@@ -144,3 +144,16 @@ test('o marketplace e os três manifestos distribuem a mesma versão e a abertur
       ler('SKILL.md').includes('references/' + ref + '.md') && ler('references/' + ref + '.md').length > 300,
     )
 })
+
+test('oferece recomendação na criação e respeita a direção já escolhida', async () => {
+  const inicial = await comecar({}, true)
+  assert.match(inicial.perguntas[1], /tradicional.*cinematográfica.*rolar.*recomendar/)
+  for (const movimento of ['tradicional', 'cinematográfica', 'híbrida']) {
+    const retorno = await comecar({ movimento }, true)
+    assert.doesNotMatch(retorno.perguntas.join(' '), /prefere uma loja/)
+  }
+  assert.equal(chamadas.length, 0)
+  assert.match(ler('references/estilos.md'), /Belaqui.*Biolara.*Panta Burguer.*Água Viva/)
+  const prompt = spawnSync(process.execPath, [cli, 'prompt-cinema'], { encoding: 'utf8' })
+  assert.equal(prompt.stdout.trim(), ler('references/cinema.md').trim())
+})

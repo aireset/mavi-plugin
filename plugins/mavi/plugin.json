@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mavi",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Confira a conexão, organize o catálogo e crie uma vitrine Mavi com fotos, vídeos e animações para a sua marca.",
   "author": {
     "name": "Grupo Mali"
@@ -27,7 +27,7 @@
           "Write"
         ],
         "defaultPrompt": [
-          "Confira a conexão da minha loja Mavi e pergunte pelo logo, Instagram e catálogo.",
+          "Confira a conexão e pergunte se prefiro loja tradicional ou cinematográfica, logo, Instagram e catálogo.",
           "Monte minha loja animada na Mavi. Vamos começar pelo produto piloto.",
           "Retome minha vitrine Mavi e confira o que falta publicar."
         ]
